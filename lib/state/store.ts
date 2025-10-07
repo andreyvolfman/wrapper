@@ -34,7 +34,7 @@ const initialState = {
   apps: [],
   sessions: [],
   currentSessionId: null,
-  brandName: "MyStudio",
+  brandName: "Wrapper",
   brandLogoUrl: "",
 };
 
