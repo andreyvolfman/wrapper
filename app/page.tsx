@@ -60,6 +60,7 @@ function DevTools() {
 function HomePageContent() {
   const { theme, setTheme } = useTheme();
   const { toast } = useToast();
+  const [mounted, setMounted] = useState(false);
 
   const { apps, addApp, deleteApp, brandName, brandLogoUrl, sessions } =
     useAppStore();
@@ -67,6 +68,10 @@ function HomePageContent() {
   const [llmChoice, setLlmChoice] = useState<
     "openai" | "anthropic" | "mistral" | "local"
   >("openai");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleAppGenerated = (appType: "calorie-counter" | "ai-tutor") => {
     const template = templates.find((t) => t.appType === appType);
@@ -128,17 +133,19 @@ function HomePageContent() {
             <h1 className="text-xl font-bold">{brandName}</h1>
           </div>
           <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5" />
-              ) : (
-                <Moon className="h-5 w-5" />
-              )}
-            </Button>
+            {mounted && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              >
+                {theme === "dark" ? (
+                  <Sun className="h-5 w-5" />
+                ) : (
+                  <Moon className="h-5 w-5" />
+                )}
+              </Button>
+            )}
             <Suspense fallback={null}>
               <DevTools />
             </Suspense>
@@ -147,7 +154,11 @@ function HomePageContent() {
       </div>
 
       {/* Top Chat Strip */}
-      <TopChat onAppGenerated={handleAppGenerated} llmChoice={llmChoice} />
+      <TopChat
+        onAppGenerated={handleAppGenerated}
+        llmChoice={llmChoice}
+        onLlmChoiceChange={setLlmChoice}
+      />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8 space-y-8">
@@ -175,22 +186,6 @@ function HomePageContent() {
           </section>
         )}
 
-        {/* Template Gallery */}
-        <section>
-          <h2 className="text-lg font-semibold mb-4">Templates</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {templates.map((template) => (
-              <TemplateCard
-                key={template.id}
-                template={template}
-                onClick={() => handleTemplateClick(template.id)}
-              />
-            ))}
-          </div>
-        </section>
-
-        <Separator />
-
         {/* Generated Apps Grid */}
         <section>
           <h2 className="text-lg font-semibold mb-4">
@@ -216,6 +211,22 @@ function HomePageContent() {
               ))}
             </div>
           )}
+        </section>
+
+        <Separator />
+
+        {/* Template Gallery */}
+        <section>
+          <h2 className="text-lg font-semibold mb-4">Templates</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {templates.map((template) => (
+              <TemplateCard
+                key={template.id}
+                template={template}
+                onClick={() => handleTemplateClick(template.id)}
+              />
+            ))}
+          </div>
         </section>
       </div>
     </div>

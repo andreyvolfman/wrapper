@@ -4,6 +4,13 @@ import React, { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Send, Bot } from "lucide-react";
 import { MockChatAdapter } from "@/lib/assistant/mockAdapter";
 import { cn } from "@/lib/utils";
@@ -17,11 +24,15 @@ interface Message {
 interface TopChatProps {
   onAppGenerated: (appType: "calorie-counter" | "ai-tutor") => void;
   llmChoice?: "openai" | "anthropic" | "mistral" | "local";
+  onLlmChoiceChange?: (
+    choice: "openai" | "anthropic" | "mistral" | "local"
+  ) => void;
 }
 
 export function TopChat({
   onAppGenerated,
   llmChoice = "openai",
+  onLlmChoiceChange,
 }: TopChatProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -92,6 +103,22 @@ export function TopChat({
                 className="flex-1"
                 disabled={isStreaming}
               />
+              <Select
+                value={llmChoice}
+                onValueChange={(value) =>
+                  onLlmChoiceChange?.(value as typeof llmChoice)
+                }
+              >
+                <SelectTrigger className="w-[140px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="openai">OpenAI</SelectItem>
+                  <SelectItem value="anthropic">Anthropic</SelectItem>
+                  <SelectItem value="mistral">Mistral</SelectItem>
+                  <SelectItem value="local">Local</SelectItem>
+                </SelectContent>
+              </Select>
               <Button
                 type="submit"
                 size="icon"
@@ -142,6 +169,22 @@ export function TopChat({
                 className="flex-1"
                 disabled={isStreaming}
               />
+              <Select
+                value={llmChoice}
+                onValueChange={(value) =>
+                  onLlmChoiceChange?.(value as typeof llmChoice)
+                }
+              >
+                <SelectTrigger className="w-[140px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="openai">OpenAI</SelectItem>
+                  <SelectItem value="anthropic">Anthropic</SelectItem>
+                  <SelectItem value="mistral">Mistral</SelectItem>
+                  <SelectItem value="local">Local</SelectItem>
+                </SelectContent>
+              </Select>
               <Button
                 type="submit"
                 size="icon"
@@ -156,4 +199,3 @@ export function TopChat({
     </div>
   );
 }
-
